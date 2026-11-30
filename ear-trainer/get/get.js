@@ -6,7 +6,7 @@
    For checking on a computer: ?as=ios or ?as=android. */
 (function () {
   var STORES = {
-    ios: 'https://apps.apple.com/app/id6789950268',
+    ios: 'https://apps.apple.com/app/apple-store/id6789950268?pt=128743974&mt=8', // pt: the provider token, without which the App Store counts no campaign
     android: '' // when it is public: https://play.google.com/store/apps/details?id=com.pawry.eartrainer
   };
   var HOME = '../';
@@ -23,6 +23,7 @@
 
   var src = document.documentElement.getAttribute('data-src') || query.get('src') || '';
   if (!/^[a-z0-9]{1,16}$/.test(src)) src = '';
+  src = src || 'get'; // the plain get/ link is counted as "get"
   var link = STORES[device];
   if (link && src) {
     var url = new URL(link);
